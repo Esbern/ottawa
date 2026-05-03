@@ -19,12 +19,8 @@ cache/
 # OS
 .DS_Store
 
-# Binary data root stays local (sandboxed in-project but not committed)
-00_Binary/**
-# Unignore directory skeleton so placeholder files can be tracked
-!00_Binary/
-!00_Binary/raw/
-!00_Binary/staging/
-!00_Binary/derived/
-# Keep folder scaffolding tracked
-!00_Binary/**/.keep
+# Data stays local by default; only Markdown provenance/docs are tracked.
+data/**
+!data/
+!data/**/
+!data/**/*.md
