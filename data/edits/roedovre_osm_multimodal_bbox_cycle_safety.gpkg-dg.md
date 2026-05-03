@@ -8,7 +8,7 @@
 ## Creation History
 - Created by AI script execution.
 - Script: jobs/roedovre_osm_multimodal_bbox/analyze_cycle_safety_links.py
-- Date (UTC): 2026-05-03T14:59:11Z
+- Date (UTC): 2026-05-03T15:25:58Z
 
 ## Layers
 - Preserves all input layers.
@@ -26,9 +26,9 @@
 - rows_classified: 5772
 - unclassified_rows: 0
 - classes:
-- cycle_only_or_traffic_free: 317
-- local_or_path_mixed: 4630
+- cycle_only_or_traffic_free: 2215
 - local_or_path_with_cycle_facility: 118
+- local_road_mixed: 2732
 - major_with_cycle_facility: 268
 - major_without_cycle_facility: 36
 - other_or_unknown: 1

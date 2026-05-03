@@ -40,6 +40,20 @@
 - Skipped alternative: DAGI remains the preferred override if legal municipal boundary precision is required rather than an OSM-derived bbox.
 - OSM access path: OSMnx first, using default endpoint behavior and `.cache/` caching.
 - Output design: one raw GeoPackage with layers for municipality boundary, bbox, transport links, and transit stops/stations, plus a `-dg.md` provenance sidecar.
+
+## 2026-05-03 - Rødovre transport link cycle safety classification
+
+- Input dataset: `data/raw/roedovre_osm_multimodal_bbox.gpkg`, layer `transport_links`.
+- Output dataset: `data/edits/roedovre_osm_multimodal_bbox_cycle_safety.gpkg`.
+- Goal: classify every transport link for cycling safety (no null classes).
+- Method: deterministic rule-based classification using OSM tags and derived fields (`highway`, cycleway tags, `bicycle`, `access`, `motor_vehicle`, `is_steps`, `is_separate_cycle_path`, `separation_hint`).
+- Class families include:
+  - protected cycle-only links
+  - traffic-free/shared paths
+  - local roads with/without cycle facility
+  - major roads with/without cycle facility
+  - non-cycleable/restricted/motorway/unknown categories
+- Safety score semantics: lower is safer for cycling (1 safest, 5 least safe).
   links["cycle_access_hint"] = links.apply(derive_cycle_access, axis=1)
   links["separation_hint"] = links.apply(
     lambda row: "separate_cycleway"
