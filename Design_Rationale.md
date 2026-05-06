@@ -41,6 +41,17 @@
 - OSM access path: OSMnx first, using default endpoint behavior and `.cache/` caching.
 - Output design: one raw GeoPackage with layers for municipality boundary, bbox, transport links, and transit stops/stations, plus a `-dg.md` provenance sidecar.
 
+## 2026-05-06 - Rødovre OSM building acquisition
+
+- Task: download raw OSM building footprints for Rødovre Municipality.
+- Contract resolution result: local `03_Sanctuary/semanticgis_hub_contract_index.v1.json` was not present, so contract discovery fell back to the SemanticGIS hub realisation pages.
+- Contract-backed realisations used:
+  - <https://semanticgis.org/Realisations/OpenStreetMap_buildings>
+  - <https://semanticgis.org/Realisations/OpenStreetMap_administrative_units>
+- Access path: `osmnx` first, using `ox.geocode_to_gdf("Rødovre Kommune, Denmark")` for the municipality boundary and `ox.features_from_bbox(..., tags={"building": True})` for building footprints.
+- Boundary handling choice: fetch by municipality bbox, then clip the raw building polygons back to the municipality polygon to avoid bbox spillover while staying on the recommended OSMnx path.
+- Output design: one raw GeoPackage with `municipality_boundary`, `municipality_bbox`, and `osm_buildings` layers, plus a `-dg.md` provenance sidecar.
+
 ## 2026-05-03 - Rødovre transport link cycle safety classification
 
 - Input dataset: `data/raw/roedovre_osm_multimodal_bbox.gpkg`, layer `transport_links`.
