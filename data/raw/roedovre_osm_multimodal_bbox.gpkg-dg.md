@@ -7,13 +7,13 @@
   - https://semanticgis.org/Realisations/OpenStreetMap_services
   - https://semanticgis.org/Realisations/OpenStreetMap_administrative_units
 - Access method: OSMnx using default provider behavior
-- Place query used for boundary: Rødovre Kommune, Denmark
+- Boundary input: place_query(Rødovre Kommune, Denmark)
 - Bounding box used: left=12.4229917, bottom=55.6647528, right=12.4785735, top=55.7149769
 
 ## Creation History
 - Created by AI script execution.
 - Script: jobs/roedovre_osm_multimodal_bbox/fetch_osm_multimodal_bbox.py
-- Date (UTC): 2026-04-30T08:29:21Z
+- Date (UTC): 2026-05-07T09:14:32Z
 
 ## Layers
 - municipality_boundary: Municipality polygon returned by OSMnx geocoder.
