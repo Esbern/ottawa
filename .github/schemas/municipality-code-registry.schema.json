@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semanticgis.dk/schemas/municipality-code-registry.schema.json",
+  "title": "Municipality Code Registry Payload",
+  "description": "Machine-readable registry of municipality codes and names for Denmark, including lifecycle status and aliases.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_id",
+    "registry_version",
+    "country_code",
+    "source",
+    "generated_at",
+    "schema_version",
+    "municipalities"
+  ],
+  "properties": {
+    "registry_id": {
+      "type": "string",
+      "description": "Stable identifier for this registry.",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$",
+      "examples": [
+        "dk.municipality_codes"
+      ]
+    },
+    "registry_version": {
+      "type": "string",
+      "description": "Registry release/version tag.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "examples": [
+        "2026-05-22"
+      ]
+    },
+    "schema_version": {
+      "type": "string",
+      "description": "Version of this payload structure.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "examples": [
+        "1.0.0"
+      ]
+    },
+    "country_code": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code.",
+      "const": "DK"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "provider_url"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "examples": [
+            "Danmarks Statistik / authoritative municipal register"
+          ]
+        },
+        "provider_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "fetched_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date",
+      "description": "Date from which this registry is intended to be valid."
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date",
+      "description": "Optional end date for this registry snapshot."
+    },
+    "municipalities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/municipality"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 5000
+    }
+  },
+  "$defs": {
+    "municipality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "municipality_code",
+        "official_name_da",
+        "status"
+      ],
+      "properties": {
+        "municipality_code": {
+          "type": "string",
+          "description": "Official municipality code, zero-padded 4-digit string.",
+          "pattern": "^[0-9]{4}$",
+          "examples": [
+            "0265"
+          ]
+        },
+        "official_name_da": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Official Danish municipality name."
+        },
+        "official_name_en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Optional English municipality name."
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle status of municipality code.",
+          "enum": [
+            "active",
+            "retired",
+            "merged",
+            "renamed"
+          ]
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "effective_to": {
+          "type": "string",
+          "format": "date"
+        },
+        "region_code": {
+          "type": "string",
+          "description": "Optional region code if provided by source.",
+          "pattern": "^[0-9]{1,4}$"
+        },
+        "aliases": {
+          "type": "array",
+          "description": "Name aliases and historical variants.",
+          "items": {
+            "$ref": "#/$defs/alias"
+          }
+        },
+        "supersedes": {
+          "type": "array",
+          "description": "Codes replaced by this municipality code.",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "uniqueItems": true
+        },
+        "successor_codes": {
+          "type": "array",
+          "description": "Codes that replaced this municipality code.",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "uniqueItems": true
+        },
+        "external_ids": {
+          "type": "object",
+          "description": "Optional crosswalk IDs to other systems.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "geometry_ref": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional URI for authoritative boundary geometry reference."
+        }
+      }
+    },
+    "alias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "language",
+        "kind"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "language": {
+          "type": "string",
+          "description": "BCP-47 language tag.",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+          "examples": [
+            "da",
+            "en"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "official",
+            "common",
+            "historical",
+            "alternate_spelling"
+          ]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

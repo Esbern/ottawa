@@ -1,5 +1,15 @@
 # Design Rationale
 
+## 2026-05-22 - DAGI municipality code/name extraction (v2 GraphQL)
+
+- Contract source used: Datafordeler DAGI GraphQL v2 schema endpoint and query endpoint.
+- Script: jobs/dagi_municipality_registry/fetch_dagi_municipality_codes.py.
+- Intended output: data/raw/dagi_municipality_codes_names_v2.json with municipality code/name rows.
+- Observed behavior: DAGI_Kommuneinddeling and DAGI_Events both returned zero rows for the current API key/session.
+- Operational decision: implement fail-fast behavior for zero-row responses and emit `status: blocked` instead of writing a false-success empty registry file.
+- Diagnostic artifact: data/raw/dagi_municipality_codes_names_v2.json.diagnostic.json.
+- Expected consequence: prevents downstream use of empty municipality registries and makes access/filter constraints explicit for user validation.
+
 ## 2026-04-29 - Rødovre BBR dwelling points (occupied dwellings)
 
 - Contract resolution mode: website machine-readable contracts (local contract snapshot missing).

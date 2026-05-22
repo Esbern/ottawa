@@ -1,0 +1,56 @@
+{
+  "registry_id": "dk.municipality_codes",
+  "registry_version": "2026-05-22",
+  "schema_version": "1.0.0",
+  "country_code": "DK",
+  "source": {
+    "provider": "Authoritative Denmark municipality register",
+    "provider_url": "https://example.gov.dk/municipality-registry",
+    "license": "Open Data License",
+    "fetched_at": "2026-05-22T08:00:00Z"
+  },
+  "generated_at": "2026-05-22T08:05:00Z",
+  "valid_from": "2026-05-22",
+  "municipalities": [
+    {
+      "municipality_code": "0265",
+      "official_name_da": "Roskilde",
+      "official_name_en": "Roskilde",
+      "status": "active",
+      "effective_from": "2007-01-01",
+      "region_code": "85",
+      "aliases": [
+        {
+          "name": "Roskilde Kommune",
+          "language": "da",
+          "kind": "official"
+        },
+        {
+          "name": "Municipality of Roskilde",
+          "language": "en",
+          "kind": "common"
+        }
+      ],
+      "external_ids": {
+        "nuts3": "DK012"
+      },
+      "geometry_ref": "https://semanticgis.dk/realisations/dk_municipality_boundaries/0265"
+    },
+    {
+      "municipality_code": "0250",
+      "official_name_da": "Frederikssund",
+      "official_name_en": "Frederikssund",
+      "status": "active",
+      "effective_from": "2007-01-01",
+      "region_code": "84",
+      "aliases": [
+        {
+          "name": "Frederikssund Kommune",
+          "language": "da",
+          "kind": "official"
+        }
+      ]
+    }
+  ],
+  "notes": "Example payload only; replace provider and IDs with authoritative sources."
+}
